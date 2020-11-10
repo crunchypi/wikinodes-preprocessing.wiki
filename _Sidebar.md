@@ -1,6 +1,6 @@
 Chronological order:
 
-[Home](Home)
-[\preprocessing\data_gen\articles.py][\preprocessing\data_gen\articles.py]
-[b](b)
-[a](a)
+[Home](Home) <br>
+[\preprocessing\data_gen\articles.py](preprocessingdatagenarticlespy) <br>
+[b](b) <br>
+[a](a) <br>
