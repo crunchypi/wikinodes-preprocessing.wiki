@@ -256,7 +256,7 @@ n4jc.push_any_rel(
     e_label=eats,  e_props=e1
 )
 
-# // Pulling neo4j labels is done with similar syntax
+# // Pulling neo4j links is done with similar syntax
 # // as pushing. Actually, the arguments are the same:
 # // (Again: 'less specific -> more data')
 res = n4jc_pull_any_rel(
