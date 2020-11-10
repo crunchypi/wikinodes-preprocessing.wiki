@@ -168,6 +168,67 @@ print(r2)      # // [':<']
 
 ```
 
+Create relationships/links.
+
+```
+from comm import Neo4jComm
+
+# // See the first example if this is unclear.
+n4jc = Neo4jComm(...)
+
+# // Block for creating a few nodes. See the 
+# // second example if this is unclear.
+label = 'Animal'
+a1 = {'name':'wolf' }
+a2 = {'name':'sheep'}
+for a in [a1, a2]:
+    n4jc.push_any_node(label=label, props=a)
+
+# // Creating a link is done with the following
+# // statement. Keep the principle mentioned
+# // earlier (third example) in mind: 
+# //       'less specific -> more data'
+n4jc.push_any_rel(
+    # // Specify label & props for node no. 1.
+    v_label=label,
+    v_props=a1,
+    # // Specify label & props for node no. 2.
+    w_label=label,
+    w_props=a2,
+    # // Specify what the relationship should
+    # // be. This data will be created. Note
+    # // the naming convention, it's what the
+     # // Neo4j folks recommend.
+    e_label='EATS',
+    e_props={'extra':'data'}
+)
+
+# // The statement above will create a link
+# // such that (v)-[e]->(w), using the 'merge'
+# // operation. The Neo4j equivalent will be:
+# // " 
+# //    MATCH 
+# //          (v:Animal {name:"wolf"}),
+# //          (w:Animal {name:"sheep"})
+# //    MERGE (v)-[_:EATS {extra:"data"}]->[w]
+# // "
+
+# // It must be stressed: 
+# //    'less specific -> more data'.
+# // So using the following statement will
+# // create (v)-[e]->(w) AND (w)-[e]->(v).
+n4jc.push_any_rel(
+    v_label=label,
+    v_props={},
+
+    w_label=label,
+    w_props={},
+
+    e_label='EATS',
+    e_props={'extra':'data'}
+)
+```
+
 
 ___
 ## 4: Expanded index.
