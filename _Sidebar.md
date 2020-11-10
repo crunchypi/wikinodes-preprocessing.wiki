@@ -2,5 +2,6 @@ Chronological order:
 
 [Home](Home) <br>
 [/preprocessing/data_gen/articles.py](preprocessingdatagenarticlespy) <br>
-[/preprocessing/data_gen/wikiapi.py](preprocessingdata_genwikiapi.py)
+[/preprocessing/data_gen/wikiapi.py](preprocessingdata_genwikiapi.py) <br>
+[/preprocessing/neo4j_tools/comm.py](/preprocessing/neo4j_tools/comm.py)
 
