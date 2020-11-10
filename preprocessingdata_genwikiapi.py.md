@@ -1,5 +1,5 @@
 ## 1: Why?
-Continuation of [this page]((preprocessingdatagenarticlespy)): <br>
+Continuation of [this page](preprocessingdatagenarticlespy): <br>
 At this point we have names of wikipedia articles, but how do we use them to fetch data from wikipedia? There are a number of ways, actually, but this project uses [this external python pkg](https://github.com/goldsmith/Wikipedia) because it seems popular and straight-forward.
 
 
