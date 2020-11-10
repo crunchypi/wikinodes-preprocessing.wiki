@@ -83,15 +83,12 @@ p3 = {'name':'Q',      'ship':'He kinda floats'}
 for p in [p1, p2, p3]:
     n4jc.push_any_node(label=label, props=p)
 
-
 # // The trick with pulling data is to specify
 # // as much info as possible. Since <p1> is 
 # // unique and it is passed entirely here,
 # // then that's exactly what neo4j will return.
 r1 = n4jc.pull_any_node(label=label, props=p1)
 
-# // This is a list and has exactly one result
-# // which matches our query (<p1>).
 print(type(r1))  # list
 print(len(r1))   # 1
 print(r1[0]==p1) # true
@@ -112,7 +109,7 @@ r2 = n4jc.pull_any_node(
 print(len(r2))   # 2
 
 
-# // Again, more less data gives more results:
+# // Again, less data gives more results:
 r3 = n4jc.pull_any_node(label=label, props={})
 print(len(r3)) # // 3
 
