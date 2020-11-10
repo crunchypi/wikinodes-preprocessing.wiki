@@ -210,7 +210,8 @@ n4jc.push_any_rel(
 # //    MATCH 
 # //          (v:Animal {name:"wolf"}),
 # //          (w:Animal {name:"sheep"})
-# //    MERGE (v)-[_:EATS {extra:"data"}]->[w]
+# //    MERGE 
+# //         (v)-[_:EATS {extra:"data"}]->(w)
 # // "
 
 # // It must be stressed: 
