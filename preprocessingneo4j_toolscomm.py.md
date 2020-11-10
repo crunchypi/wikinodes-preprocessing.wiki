@@ -231,6 +231,54 @@ n4jc.push_any_rel(
 ```
 
 
+Retrieve relationships (only nodes are returned at 
+the moment (201110))
+```
+from comm import Neo4jComm
+
+# // See the first example if this is unclear.
+n4jc = Neo4jComm(...)
+
+# // Block for creating a few nodes. See the 
+# // second example if this is unclear.
+label = 'Animal'
+a1 = {'name':'wolf' }
+a2 = {'name':'sheep'}
+for a in [a1, a2]:
+    n4jc.push_any_node(label=label, props=a)
+
+# // Block for linking nodes. See the previous
+# // example if this is not clear.
+eats, e1 = 'EATS', {'extra':'data'}
+n4jc.push_any_rel(
+    v_label=label, v_props=a1,
+    w_label=label, w_props=a2,
+    e_label=eats,  e_props=e1
+)
+
+# // Pulling neo4j labels is done with similar syntax
+# // as pushing. Actually, the arguments are the same:
+# // (Again: 'less specific -> more data')
+res = n4jc_pull_any_rel(
+    v_label=label, v_props=a1,
+    w_label=label, w_props=a2,
+    e_label=eats,  e_props=e1
+)
+
+# // The result is a linear list of dictionaries 
+# // representing _nodes_. The trick here is that
+# // the sequence matters -- specifically; each
+# // odd index is a 'from-node' and each even
+# // index is a 'to-node'. For example, if 
+# // the result is [a,b,a,c], then it is true that
+# // (a)->(b) and (a)->(c) is in the db.
+print(len(res)) # // 2
+print(res)      # // [{'name':'wolf' },{'name':'sheep'}]
+
+
+```
+
+
 ___
 ## 4: Expanded index.
 
