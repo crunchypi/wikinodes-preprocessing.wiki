@@ -65,9 +65,59 @@ n4jc.push_any_node(
     label=label,
     props=props
 )
+```
 
+Retrieve node from neo4j:
+```
+from comm import Neo4jComm
+
+# // See the first example if this is unclear.
+n4jc = Neo4jComm(...)
+
+# // Block for creating a few nodes. See the 
+# // second example if this is unclear.
+label = 'Person'
+p1 = {'name':'Picard', 'ship':'USS Enterprise' }
+p2 = {'name':'Will',   'ship':'USS Enterprise' }
+p3 = {'name':'Q',      'ship':'He kinda floats'}
+for p in [p1, p2, p3]:
+    n4jc.push_any_node(label=label, props=p)
+
+
+# // The trick with pulling data is to specify
+# // as much info as possible. Since <p1> is 
+# // unique and it is passed entirely here,
+# // then that's exactly what neo4j will return.
+r1 = n4jc.pull_any_node(label=label, props=p1)
+
+# // This is a list and has exactly one result
+# // which matches our query (<p1>).
+print(type(r1))  # list
+print(len(r1))   # 1
+print(r1[0]==p1) # true
+
+# // Consider this; what if the query wasn't
+# // specific enough?
+r2 = n4jc.pull_any_node(
+    label=label, 
+    props={'ship':'USS Enterprise'}
+)
+
+# // We specified a 'ship' property which
+# // is shared between two nodes, so the 
+# // result <r2> will contain those two
+# // nodes. Therefore, the responsibility
+# // of providing enough data falls on a 
+# // user of the <Neo4jComm> module. 
+print(len(r2))   # 2
+
+
+# // Again, more less data gives more results:
+r3 = n4jc.pull_any_node(label=label, props={})
+print(len(r3)) # // 3
 
 ```
+
 
 
 ___
