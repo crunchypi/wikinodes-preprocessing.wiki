@@ -115,6 +115,58 @@ print(len(r3)) # // 3
 
 ```
 
+Retrieve node _props_ from neo4j:
+```
+from comm import Neo4jComm
+
+# // See the first example if this is unclear.
+n4jc = Neo4jComm(...)
+
+# // Block for creating a few nodes. See the 
+# // second example if this is unclear.
+label = 'Shape'
+p1 = {'name':'square',  'angles':'4' }
+p2 = {'name':'triangle','angles':'5' }
+p3 = {'name':'circle',  'angles':':<'}
+for p in [p1, p2, p3]:
+    n4jc.push_any_node(label=label, props=p)
+
+# // The problem this method tries to solve is
+# // to retrieve specific properties. We could 
+# // have used the method from the previous
+# // example ('pull_any_node') and then extracted
+# // each property that way, but consider this:
+# // what if each node is 5mb in size and there
+# // are 10^5 nodes in the db? The amount of 
+# // data to send over the network is unreasonable
+# // if we only want one property with a relatively
+# // small size.
+r1 = n4j.pull_any_node_prop(
+    label=label,
+    # // Note empty dict.
+    props={},
+    prop='angles'
+)
+
+# // This result should be a list with all values 
+# // associated with properties named 'angles',
+# // contained in nodes with the specified label.
+print(type(r1)) # list.
+print(len(r1))  # 3
+print(r1)       # ['4', '5', ':<']
+
+# // Also, note that the 'less specific -> more data'
+# // principle mentioned in the previous example 
+# // block still holds.
+r2 = n4j.pull_any_node_prop(
+    label=label,
+    props={'name':'circle'},
+    prop='angles'
+)
+print(len(r2)) # // 1
+print(r2)      # // [':<']
+
+```
 
 
 ___
