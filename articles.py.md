@@ -6,7 +6,7 @@ ___
 ## 2: Index.
 - [```def load_titles(path:str, delimiter:str='\n'): # // -> gen```](####load_titles)
 ___
-## 3: Examples.
+## 3: Details.
 
 #### load_titles
 This func accepts the following: 'path' of type string; 'delimiter' of type string with '\n' as default value. The return is a generator which is intended to iterate through Wikipedia article titles found in 'path'. Note, this func has a few hardcoded conditions for skipping lines in the specified file, namely empty lines (with length of 0), lines starting with '#' (comments) and lines consisting of '\n'.
