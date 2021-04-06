@@ -4,7 +4,7 @@ The end goal of the CLI (found at root/cli.py) is to populate Neo4j(db) but wher
 
 ___
 ## 2: Index.
-- [```def load_titles(path:str, delimiter:str='\n'): # // -> gen```](load_titles)
+- [```def load_titles(path:str, delimiter:str='\n'): # // -> gen```](####load_titles)
 ___
 ## 3: Examples.
 
