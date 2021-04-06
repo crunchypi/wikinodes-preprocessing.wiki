@@ -3,7 +3,7 @@
 This is the 'index' page which is mainly used for explaining how the wiki can be used as a reference manual.
 
 ## Using this documentation: How do?
-On the right is a navigation bar which represents all modules/source files in this project, ordered by how they (files) appear in the repo. The documentation/pages are structured like this:
+On the right is a navigation bar which represents all modules/source files in this project, except for tests, ordered by how they (files) appear in the repo. The documentation/pages are structured like this:
 - 1) A brief explanation/reason for why the module was created. This will hopefully give some context.
 - 2) Index of functions/methods.
 - 3) Expansion of of the previous point + examples.
