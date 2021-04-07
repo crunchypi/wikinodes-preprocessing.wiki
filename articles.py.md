@@ -4,12 +4,12 @@ The end goal of the CLI (found at root/cli.py) is to populate Neo4j(db) but wher
 
 ___
 ## 2: Index.
-- [```def load_titles(path:str, delimiter:str='\n'): # // -> gen```](####load_titles)
+- [```def load_titles(path:str, delimiter:str='\n'): # // -> gen```](#def-load_titlespathstr-delimiterstrn-----gen)
 ___
 ## 3: Details.
 
-#### load_titles
-This func accepts the following: 'path' of type string; 'delimiter' of type string with '\n' as default value. The return is a generator which is intended to iterate through Wikipedia article titles found in 'path'. Note, this func has a few hardcoded conditions for skipping lines in the specified file, namely empty lines (with length of 0), lines starting with '#' (comments) and lines consisting of '\n'.
+#### def load_titles(path:str, delimiter:str='\n'): # // -> gen
+The return is a generator which is intended to iterate through Wikipedia article titles found in 'path'. Note, this func has a few hardcoded conditions for skipping lines in the specified file, namely empty lines (with length of 0), lines starting with '#' (comments) and lines consisting of '\n'.
 
 <br>
 For example, let's assume there exists a file named 'f.txt', containing the following content:
