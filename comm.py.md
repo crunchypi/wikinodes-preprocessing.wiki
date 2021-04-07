@@ -4,7 +4,7 @@ The purpose of this repo is to insert Wikipedia articles into Neo4j, which makes
 
 ___
 ## 2: Index.
-**Note**, all functions are actually methods of Neo4jComm. Private methods will not be listed here (they have docstrings, though).
+**Note**, all points below are methods of Neo4jComm. Private methods will not be listed here (they have docstrings, though).
 - [class Neo4jComm(uri:str, usr:str, pwd:str)](#class-neo4jcommuristr-usrstr-pwdstr)
 - [def clear(self, label:str=None)-> None:](#def-clearself-labelstrnone--none)
 - [def push_node(self, label:str, props:dict)-> None:](#def-push_nodeself-labelstr-propsdict--none)
@@ -19,7 +19,11 @@ ___
 ## 3: Details.
 **Note**: It is expected that neo4j is set up and started locally with default configs. Also the module named 'neo4j-driver' must be installed correctly (with pip3, perhaps).
 
-Setup driver (connection, kinda):
+---
+#### class Neo4jComm(uri:str, usr:str, pwd:str)
+This is simply the init method where a uri, username & password are specified and passed along to the underlying driver, which is instanced and set to self.
+
+Example:
 ```
 from comm import Neo4jComm
 
@@ -33,19 +37,28 @@ n4jc = Neo4jComm(
 )
 ```
 
-Create a node in the Neo4j db:
+----
+#### def clear(self, label:str=None)-> None:
+This method simply removes all nodes with the specified label from neo4j (detach & delete operation).
+
+
+----
+#### def push_node(self, label:str, props:dict)-> None:
+This method mirrors the specified 'props' dict onto a new node in the database, having the specified 'label' string as a label/namespace. It is a merge operation, meaning that duplicates will not exist.
+
+Example:
 ```
 from comm import Neo4jComm
 
-# // See the first example if this is unclear.
+# // This is covered further up.
 n4jc = Neo4jComm(...)
 
-# // <label> is referring to labels in Neo4j db.
-# // It's essentially helping with the db structure.
+# // <label> is referring to labels in Neo4j db (basically
+# // namespace). It's essentially helping with the db structure.
 label = 'Person'
 
-# // <props> are the properties we want for a node in
-# // the db. The keys:vals in this dict will be
+# // <props> are the properties we want for a new node
+# // in the db. The keys:vals in this dict will be
 # // propName:propValue in the database.
 props = {
     'name' : 'Jean-Luc Picard',
@@ -60,27 +73,31 @@ props = {
 # //                       ship:'USS Enterprise', 
 # //                       title:'Captain',
 # //                       tea:'Earl Gray, hot'})"
-# // Note; it is a 'merge' operation, so there won't
-# // by any duplicates if the following method call
-# // is executed twice:
-n4jc.push_any_node(
-    label=label,
-    props=props
-)
+n4jc.push_any_node(label=label, props=props)
+
+# // As mentioned earlier, this is a merge op, so
+# // the line below will not create a new node.
+n4jc.push_any_node(label=label, props=props)
 ```
 
-Retrieve node from neo4j:
+----
+#### def pull_node(self, label:str, props:dict): # -> list:
+This method tried to retrieve one or more nodes from the db and return the data
+in a list of dictionaries. This is an operation where more details/info in the 'props'
+dict (arg) will give more accurate (i.e fewer) results.
+
+Example:
 ```
 from comm import Neo4jComm
 
-# // See the first example if this is unclear.
+# // Covered further up.
 n4jc = Neo4jComm(...)
 
-# // Block for creating a few nodes. See the 
-# // second example if this is unclear.
+# // Block for creating a few nodes. This is
+# // Covered further up.
 label = 'Person'
 p1 = {'name':'Picard', 'ship':'USS Enterprise' }
-p2 = {'name':'Will',   'ship':'USS Enterprise' }
+p2 = {'name':'Data',   'ship':'USS Enterprise' }
 p3 = {'name':'Q',      'ship':'He kinda floats'}
 for p in [p1, p2, p3]:
     n4jc.push_any_node(label=label, props=p)
@@ -95,37 +112,40 @@ print(type(r1))  # list
 print(len(r1))   # 1
 print(r1[0]==p1) # true
 
-# // Consider this; what if the query wasn't
-# // specific enough?
+# // Here, the 'props' dict isn't accurate enough
+# // to get only one result, as there are two nodes
+# // that have 'USS Enterprise' contained in the
+# // 'ship' property (Picard and Data).
 r2 = n4jc.pull_any_node(
     label=label, 
     props={'ship':'USS Enterprise'}
 )
 
-# // We specified a 'ship' property which
-# // is shared between two nodes, so the 
-# // result <r2> will contain those two
-# // nodes. Therefore, the responsibility
+# // As mentioned in the previous block,
+# // the result should contain two nodes.
+# // The point is that the responsibility
 # // of providing enough data falls on a 
-# // user of the <Neo4jComm> module. 
+# // user of thismodule. 
 print(len(r2))   # 2
-
 
 # // Again, less data gives more results:
 r3 = n4jc.pull_any_node(label=label, props={})
 print(len(r3)) # // 3
-
 ```
 
-Retrieve node _props_ from neo4j:
+#### def pull_node_prop(self, label:str, props:dict, prop:str)-> list:
+This method is similar to [def pull_node(self, label:str, props:dict): # -> list:](#def-pull_nodeself-labelstr-propsdict----list) but differs by retrieving only properties, as opposed to complete nodes, which can be useful when dealing with a lot of data (efficiency purposes). As before, the 'label' is for specifying a Neo4j node label (namespace) and 'props' is used for node matching. The new parameter ('prop') indicated which exact property to retrieve.
+
+Example:
+
 ```
 from comm import Neo4jComm
 
-# // See the first example if this is unclear.
+# // Covered previously.
 n4jc = Neo4jComm(...)
 
-# // Block for creating a few nodes. See the 
-# // second example if this is unclear.
+# // Block for creating a few nodes (covered
+# // previously).
 label = 'Shape'
 p1 = {'name':'square',  'angles':'4' }
 p2 = {'name':'triangle','angles':'5' }
@@ -134,19 +154,13 @@ for p in [p1, p2, p3]:
     n4jc.push_any_node(label=label, props=p)
 
 # // The problem this method tries to solve is
-# // to retrieve specific properties. We could 
-# // have used the method from the previous
-# // example ('pull_any_node') and then extracted
-# // each property that way, but consider this:
-# // what if each node is 5mb in size and there
-# // are 10^5 nodes in the db? The amount of 
-# // data to send over the network is unreasonable
-# // if we only want one property with a relatively
-# // small size.
+# // to retrieve specific properties, as opposed
+# // to complete nodes (for efficiency purposes).
 r1 = n4j.pull_any_node_prop(
     label=label,
-    # // Note empty dict.
+    # // Note empty dict for matching all nodes.
     props={},
+    # // Only retrieve data in the 'angles' prop.
     prop='angles'
 )
 
@@ -157,9 +171,9 @@ print(type(r1)) # list.
 print(len(r1))  # 3
 print(r1)       # ['4', '5', ':<']
 
-# // Also, note that the 'less specific -> more data'
-# // principle mentioned in the previous example 
-# // block still holds.
+# // Also, note that the 'more specific -> less data'
+# // principle covered earlier (pull_any_node method)
+# // still holds.
 r2 = n4j.pull_any_node_prop(
     label=label,
     props={'name':'circle'},
@@ -169,6 +183,15 @@ print(len(r2)) # // 1
 print(r2)      # // [':<']
 
 ```
+
+
+----
+----
+----
+----
+
+
+
 
 Create relationships/links.
 
@@ -284,11 +307,9 @@ print(res)      # // [{'name':'wolf' },{'name':'sheep'}]
 ___
 ## 4: Expanded index.
 
-#### class Neo4jComm(uri:str, usr:str, pwd:str)
-#### def clear(self, label:str=None)-> None:
-#### def push_node(self, label:str, props:dict)-> None:
-#### def pull_node(self, label:str, props:dict): # -> list:
-#### def pull_node_prop(self, label:str, props:dict, prop:str)-> list:
+
+
+
 #### def push_rel(self, v_label:str, w_label:str, e_label:str, v_props:dict, w_props:dict, e_props:dict) -> None:
 #### def pull_rel(self, v_label:str, w_label:str, e_label:str, v_props:dict, w_props:dict, e_props:dict) -> list:
 #### def create_ftindex(self, name:str, label:str, prop:str) -> None:
