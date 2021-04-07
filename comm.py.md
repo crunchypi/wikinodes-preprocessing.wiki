@@ -133,6 +133,7 @@ r3 = n4jc.pull_any_node(label=label, props={})
 print(len(r3)) # // 3
 ```
 
+----
 #### def pull_node_prop(self, label:str, props:dict, prop:str)-> list:
 This method is similar to [def pull_node(self, label:str, props:dict): # -> list:](#def-pull_nodeself-labelstr-propsdict----list) but differs by retrieving only properties, as opposed to complete nodes, which can be useful when dealing with a lot of data (efficiency purposes). As before, the 'label' is for specifying a Neo4j node label (namespace) and 'props' is used for node matching. The new parameter ('prop') indicated which exact property to retrieve.
 
@@ -184,25 +185,25 @@ print(r2)      # // [':<']
 
 ```
 
-
 ----
-----
-----
-----
+#### def push_rel(self, v_label:str, w_label:str, e_label:str, v_props:dict, w_props:dict, e_props:dict) -> None:
+This method attempts the following:
+- match node(s) *v* (with 'v_label' as & 'v_props' as properties)
+- match node(s) *w* (with 'w_label' as & 'w_props' as properties)
+- create relationship(s) from *v* to *w*, with with 'e_label' as label and 'e_props' as properties (new data).
 
+Note: As with [def pull_node(self, label:str, props:dict): # -> list:](#def-pull_nodeself-labelstr-propsdict----list), more detailed dictionaries in the arguments used for matching ('v_props' and 'w_props') will give more precise actions. Additionally, this is a merge operation (i.e running this method twice with the exact same arguments will only create one relationship/edge).
 
-
-
-Create relationships/links.
+Example:
 
 ```
 from comm import Neo4jComm
 
-# // See the first example if this is unclear.
+# // Covered previously.
 n4jc = Neo4jComm(...)
 
-# // Block for creating a few nodes. See the 
-# // second example if this is unclear.
+# // Block for creating a few nodes (Covered
+# // previously). 
 label = 'Animal'
 a1 = {'name':'wolf' }
 a2 = {'name':'sheep'}
@@ -210,9 +211,8 @@ for a in [a1, a2]:
     n4jc.push_any_node(label=label, props=a)
 
 # // Creating a link is done with the following
-# // statement. Keep the principle mentioned
-# // earlier (third example) in mind: 
-# //       'less specific -> more data'
+# // statement. Keep the 'less specific -> more data'
+# // principle in mind.
 n4jc.push_any_rel(
     # // Specify label & props for node no. 1.
     v_label=label,
@@ -223,7 +223,7 @@ n4jc.push_any_rel(
     # // Specify what the relationship should
     # // be. This data will be created. Note
     # // the naming convention, it's what the
-     # // Neo4j folks recommend.
+    # // Neo4j folks recommend.
     e_label='EATS',
     e_props={'extra':'data'}
 )
@@ -239,8 +239,7 @@ n4jc.push_any_rel(
 # //         (v)-[_:EATS {extra:"data"}]->(w)
 # // "
 
-# // It must be stressed: 
-# //    'less specific -> more data'.
+# // Again, 'less specific -> more data'.
 # // So using the following statement will
 # // create (v)-[e]->(w) AND (w)-[e]->(v).
 n4jc.push_any_rel(
@@ -255,25 +254,27 @@ n4jc.push_any_rel(
 )
 ```
 
+----
+#### def pull_rel(self, v_label:str, w_label:str, e_label:str, v_props:dict, w_props:dict, e_props:dict) -> list:
+Similar to [def push_rel(self, v_label:str, w_label:str, e_label:str, v_props:dict, w_props:dict, e_props:dict) -> None:](#def-push_relself-v_labelstr-w_labelstr-e_labelstr-v_propsdict-w_propsdict-e_propsdict---none) but retrieves nodes instead (so this method is *not* used to pull relationship data). The return is a list of dictionaries (unless there is no match) where all odd indexes are 'from nodes' and even indexes are 'to nodes'. 
 
-Retrieve relationships (only nodes are returned at 
-the moment (201110))
+Example:
+
 ```
 from comm import Neo4jComm
-
-# // See the first example if this is unclear.
+# // Covered previously.
 n4jc = Neo4jComm(...)
 
-# // Block for creating a few nodes. See the 
-# // second example if this is unclear.
+# // Block for creating a few nodes (Covered
+# // previously). 
 label = 'Animal'
 a1 = {'name':'wolf' }
 a2 = {'name':'sheep'}
 for a in [a1, a2]:
     n4jc.push_any_node(label=label, props=a)
 
-# // Block for linking nodes. See the previous
-# // example if this is not clear.
+# // Block for linking nodes. Also covered
+# // previously.
 eats, e1 = 'EATS', {'extra':'data'}
 n4jc.push_any_rel(
     v_label=label, v_props=a1,
@@ -299,17 +300,8 @@ res = n4jc_pull_any_rel(
 # // (a)->(b) and (a)->(c) is in the db.
 print(len(res)) # // 2
 print(res)      # // [{'name':'wolf' },{'name':'sheep'}]
-
-
 ```
 
-
-___
-## 4: Expanded index.
-
-
-
-
-#### def push_rel(self, v_label:str, w_label:str, e_label:str, v_props:dict, w_props:dict, e_props:dict) -> None:
-#### def pull_rel(self, v_label:str, w_label:str, e_label:str, v_props:dict, w_props:dict, e_props:dict) -> list:
+----
 #### def create_ftindex(self, name:str, label:str, prop:str) -> None:
+This method creates a fulltext index ([neo4j docs](https://neo4j.com/developer/kb/fulltext-search-in-neo4j/)) on the specified label and property, with the given name.
