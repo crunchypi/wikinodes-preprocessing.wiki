@@ -53,3 +53,4 @@ Used with the '-link' argument; it uses the Neo4j driver interface set up with [
 
 ----
 #### def start():
+Entry point which keeps shared state and iterates through 'sys.argv' to find arguments (and arg options) that can be used with the task functions returned from [def cli_actions()-> dict:](#def-cli_actions--dict).
