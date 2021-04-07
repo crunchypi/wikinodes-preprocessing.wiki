@@ -5,7 +5,7 @@ As mentioned at the top of [this](https://github.com/crunchypi/wikinodes-preproc
 ___
 ## 2: Index.
 - [```def __pull(title:str, ttl=5)-> WikipediaPage:```](####__pull)
-- [```def pull_articles(titles:list, subsearch:int=0): # // -> Gen```](####pull_articles)
+- [```def pull_articles(titles:list, subsearch:int=0): # // -> Gen```](#pull_articles)
 ___
 ## 3: Details.
 
