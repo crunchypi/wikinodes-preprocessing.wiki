@@ -73,11 +73,11 @@ props = {
 # //                       ship:'USS Enterprise', 
 # //                       title:'Captain',
 # //                       tea:'Earl Gray, hot'})"
-n4jc.push_any_node(label=label, props=props)
+n4jc.push_node(label=label, props=props)
 
 # // As mentioned earlier, this is a merge op, so
 # // the line below will not create a new node.
-n4jc.push_any_node(label=label, props=props)
+n4jc.push_node(label=label, props=props)
 ```
 
 ----
@@ -100,13 +100,13 @@ p1 = {'name':'Picard', 'ship':'USS Enterprise' }
 p2 = {'name':'Data',   'ship':'USS Enterprise' }
 p3 = {'name':'Q',      'ship':'He kinda floats'}
 for p in [p1, p2, p3]:
-    n4jc.push_any_node(label=label, props=p)
+    n4jc.push_node(label=label, props=p)
 
 # // The trick with pulling data is to specify
 # // as much info as possible. Since <p1> is 
 # // unique and it is passed entirely here,
 # // then that's exactly what neo4j will return.
-r1 = n4jc.pull_any_node(label=label, props=p1)
+r1 = n4jc.pull_node(label=label, props=p1)
 
 print(type(r1))  # list
 print(len(r1))   # 1
@@ -116,7 +116,7 @@ print(r1[0]==p1) # true
 # // to get only one result, as there are two nodes
 # // that have 'USS Enterprise' contained in the
 # // 'ship' property (Picard and Data).
-r2 = n4jc.pull_any_node(
+r2 = n4jc.pull_node(
     label=label, 
     props={'ship':'USS Enterprise'}
 )
@@ -125,11 +125,11 @@ r2 = n4jc.pull_any_node(
 # // the result should contain two nodes.
 # // The point is that the responsibility
 # // of providing enough data falls on a 
-# // user of thismodule. 
+# // user of this module. 
 print(len(r2))   # 2
 
 # // Again, less data gives more results:
-r3 = n4jc.pull_any_node(label=label, props={})
+r3 = n4jc.pull_node(label=label, props={})
 print(len(r3)) # // 3
 ```
 
@@ -152,12 +152,12 @@ p1 = {'name':'square',  'angles':'4' }
 p2 = {'name':'triangle','angles':'5' }
 p3 = {'name':'circle',  'angles':':<'}
 for p in [p1, p2, p3]:
-    n4jc.push_any_node(label=label, props=p)
+    n4jc.push_node(label=label, props=p)
 
 # // The problem this method tries to solve is
 # // to retrieve specific properties, as opposed
 # // to complete nodes (for efficiency purposes).
-r1 = n4j.pull_any_node_prop(
+r1 = n4j.pull_node_prop(
     label=label,
     # // Note empty dict for matching all nodes.
     props={},
@@ -175,7 +175,7 @@ print(r1)       # ['4', '5', ':<']
 # // Also, note that the 'more specific -> less data'
 # // principle covered earlier (pull_any_node method)
 # // still holds.
-r2 = n4j.pull_any_node_prop(
+r2 = n4j.pull_node_prop(
     label=label,
     props={'name':'circle'},
     prop='angles'
@@ -208,12 +208,12 @@ label = 'Animal'
 a1 = {'name':'wolf' }
 a2 = {'name':'sheep'}
 for a in [a1, a2]:
-    n4jc.push_any_node(label=label, props=a)
+    n4jc.push_node(label=label, props=a)
 
 # // Creating a link is done with the following
 # // statement. Keep the 'less specific -> more data'
 # // principle in mind.
-n4jc.push_any_rel(
+n4jc.push_rel(
     # // Specify label & props for node no. 1.
     v_label=label,
     v_props=a1,
@@ -242,7 +242,7 @@ n4jc.push_any_rel(
 # // Again, 'less specific -> more data'.
 # // So using the following statement will
 # // create (v)-[e]->(w) AND (w)-[e]->(v).
-n4jc.push_any_rel(
+n4jc.push_rel(
     v_label=label,
     v_props={},
 
@@ -271,12 +271,12 @@ label = 'Animal'
 a1 = {'name':'wolf' }
 a2 = {'name':'sheep'}
 for a in [a1, a2]:
-    n4jc.push_any_node(label=label, props=a)
+    n4jc.push_node(label=label, props=a)
 
 # // Block for linking nodes. Also covered
 # // previously.
 eats, e1 = 'EATS', {'extra':'data'}
-n4jc.push_any_rel(
+n4jc.push_rel(
     v_label=label, v_props=a1,
     w_label=label, w_props=a2,
     e_label=eats,  e_props=e1
@@ -285,7 +285,7 @@ n4jc.push_any_rel(
 # // Pulling neo4j links is done with similar syntax
 # // as pushing. Actually, the arguments are the same:
 # // (Again: 'less specific -> more data')
-res = n4jc_pull_any_rel(
+res = n4jc.pull_rel(
     v_label=label, v_props=a1,
     w_label=label, w_props=a2,
     e_label=eats,  e_props=e1
